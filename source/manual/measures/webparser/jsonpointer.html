@@ -32,8 +32,8 @@ title: 'JSON Parsing'
 		Will return the "title" of the second element of the "books" array.<br><br>
 		<div class="alert alert-warning alert-tight" role="alert">
 			<h2 class="alert-heading h5" id="CaseSensitivityAlert"><i class="fa-solid fa-bomb"></i> Alert</h2>
-			<p>WebParser regular expressions often use the <code>(?siU)</code> metacommand. Its <code>i</code> flag enables case-insensitive matching.</p>
 			<p>JSON object key matching is <strong>always case-sensitive</strong>. Match the capitalization of every key in the pointer. For example, if the key is <code>temperatureMaxSince7Am</code>, the pointer <code>/temperatureMaxSince7AM</code> fails to resolve the key.</p>
+			<p>Since WebParser regular expressions often use the <code>(?siU)</code> metacommand, with its <code>i</code> flag enabling case-insensitive matching, be careful when converting skins from WebParser to <code>JSONPointer</code>.</p>
 		</div>
 	</dd>
 </dl>
