@@ -33,7 +33,7 @@ title: 'JSON Parsing'
 		<div class="alert alert-warning alert-tight" role="alert">
 			<h2 class="alert-heading h5" id="CaseSensitivityAlert"><i class="fa-solid fa-bomb"></i> Alert</h2>
 			<p>WebParser regular expressions often use the <code>(?siU)</code> metacommand. Its <code>i</code> flag enables case-insensitive matching.</p>
-			<p>JSON object key matching is <strong>ALWAYS case-sensitive</strong>. Match the capitalization of every key in the pointer. For example, if the key is <code>temperatureMaxSince7Am</code>, using <code>/temperatureMaxSince7AM</code> leaves the measure's string value blank by default.</p>
+			<p>JSON object key matching is <strong>ALWAYS case-sensitive</strong>. Match the capitalization of every key in the pointer. For example, if the key is <code>temperatureMaxSince7Am</code>, the pointer <code>/temperatureMaxSince7AM</code> fails to resolve the key.</p>
 		</div>
 	</dd>
 </dl>
