@@ -71,7 +71,7 @@
   --color-text-muted: #9aafbf;
   --color-heading: #e8f4fa;
   --color-heading-subtle: #b2eafa;
-  --color-link: #86def7;
+  --color-link: #6dc3db;
   --color-link-hover: #45c3ed;
   --color-navbar-bg: #05101a;
   --color-anchor: #6bd982;
@@ -86,7 +86,6 @@
   --color-dt-target-bg: #784914;
   --color-footer-bg: rgb(0 0 0 / 15%);
   --color-footer-text: #9aafbf;
-  --color-footer-link: #86def7;
   --color-syntax-text: #fff;
   --color-syntax-comment: #fff;
   --color-syntax-keyword: #fff;
