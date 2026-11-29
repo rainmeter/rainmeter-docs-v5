@@ -20,8 +20,8 @@
   --color-text-muted: #30485e;
   --color-heading: #142a3c;
   --color-heading-subtle: #354b60;
-  --color-link: #00628c;
-  --color-link-hover: #004099;
+  --color-link: #0054bd;
+  --color-link-hover: #003574;
   --color-navbar-bg: rgb(0 64 153 / 4%);
   --color-anchor: #00a21a;
   --color-dt-anchor: #8bff96;
@@ -30,12 +30,13 @@
   --color-code-button-bg: var(--color-page);
   --color-code-block-bg: var(--color-surface);
   --color-code: #4155bd;
+  --color-inline-code-bg: #dceaf6;
   --color-dt-bg: #123a6f;
   --color-dt-sub-bg: #4b607a;
   --color-dt-target-bg: #e09028;
   --color-footer-bg: var(--color-navbar-bg);
   --color-footer-text: #435c70;
-  --color-footer-link: #00628c;
+  --color-footer-link: var(--color-link);
   --color-syntax-text: #4f5c72;
   --color-syntax-comment: #998;
   --color-syntax-keyword: #333;
@@ -81,6 +82,7 @@
   --color-code-button-bg: var(--color-page);
   --color-code-block-bg: rgba(255, 255, 255, .025);
   --color-code: #b5e6f5;
+  --color-inline-code-bg: var(--color-surface-alt);
   --color-dt-bg: #103957;
   --color-dt-sub-bg: #162e42;
   --color-dt-target-bg: #784914;
@@ -620,7 +622,7 @@ code {
   margin-right: .2rem;
   margin-left: .2rem;
   color: var(--color-code);
-  background-color: var(--color-surface-alt);
+  background-color: var(--color-inline-code-bg);
 }
 pre {
   font-size: .75rem;
