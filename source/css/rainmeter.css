@@ -29,7 +29,6 @@
   --color-border-soft: #dce6ef;
   --color-code-button-bg: var(--color-page);
   --color-code-block-bg: var(--color-surface);
-  --color-code: #4155bd;
   --color-inline-code-bg: #dceaf6;
   --color-dt-bg: #123a6f;
   --color-dt-sub-bg: #4b607a;
@@ -81,7 +80,6 @@
   --color-border-soft: #152a3a;
   --color-code-button-bg: var(--color-page);
   --color-code-block-bg: rgba(255, 255, 255, .025);
-  --color-code: #b5e6f5;
   --color-inline-code-bg: var(--color-surface-alt);
   --color-dt-bg: #103957;
   --color-dt-sub-bg: #162e42;
@@ -621,8 +619,11 @@ blockquote {
 code {
   margin-right: .2rem;
   margin-left: .2rem;
-  color: var(--color-code);
+  color: var(--color-text);
   background-color: var(--color-inline-code-bg);
+}
+a code {
+  color: inherit;
 }
 pre {
   font-size: .75rem;
