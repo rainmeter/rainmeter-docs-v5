@@ -890,6 +890,9 @@ dt:hover > .heading-anchor {
   background-color: var(--color-surface);
   border-color: var(--color-border);
 }
+:root:not([data-theme="dark"]) .docs-index .card {
+  background-color: rgb(255 255 255 / 28%);
+}
 .docs-index .card:hover {
   color: var(--color-link);
   border-color: var(--color-link)!important;
