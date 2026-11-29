@@ -1,23 +1,14 @@
-<nav id="navbar" class="navbar navbar-expand-lg navbar-dark">
-	<div class="container">
-		<a class="navbar-brand" href="<%- config.url %>"><img src="/img/logo_nav.png" alt=""></a>
-		<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
-			<span class="navbar-toggler-icon"></span>
-		</button>
-		<div class="collapse navbar-collapse justify-content-end" id="mainNavigation">
-			<ul class="navbar-nav order-12">
-                <% for (var i in theme.menu){ %>
-					<% if (theme.menu[i].external === true) { %>
-                		<li class="nav-item>">
-                    		<a class="nav-link" href="<%- theme.menu[i].url %>"><%= i %></a>
-                		</li>
-					<% } else { %>
-						<li class="nav-item <%= is_current(theme.menu[i].url) ? 'active' : '' %>">
-                    		<a class="nav-link" href="<%- url_for(theme.menu[i].url) %>"><%= i %></a>
-                		</li>
-					<% } %>
-                <% } %>
-                <div class="dropdown-divider"></div>
-		</div>
-	</div>
-</nav>
+<header id="navbar" class="site-header-band">
+    <div class="site-container site-header">
+        <a class="site-brand" href="<%= config.url %>" aria-label="Rainmeter Documentation home"></a>
+        <nav aria-label="Main navigation">
+            <% for (const label in theme.menu) {
+                const item = theme.menu[label];
+                const current = label === 'Docs' ? (is_current(item.url) ? 'page' : 'location') : null;
+            %>
+                <a href="<%= item.external ? item.url : url_for(item.url) %>" data-label="<%= label %>"
+                    <% if (current) { %>aria-current="<%= current %>"<% } %>><%= label %></a>
+            <% } %>
+        </nav>
+    </div>
+</header>

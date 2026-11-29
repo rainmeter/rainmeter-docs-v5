@@ -11,31 +11,31 @@
 :root {
   --color-scheme: light;
   color-scheme: var(--color-scheme);
-  --color-page: #fff;
+  --color-page: #eaf4fd;
   --color-search-bg: var(--color-page);
   --color-surface: #fff;
-  --color-surface-alt: #f7f7f9;
+  --color-surface-alt: #e8f3fa;
   --color-surface-muted: rgba(0, 0, 0, .03);
-  --color-text: #4f5c72;
-  --color-text-muted: #7e8b8c;
-  --color-heading: #123a6f;
+  --color-text: #102334;
+  --color-text-muted: #30485e;
+  --color-heading: #142a3c;
   --color-heading-subtle: #354b60;
-  --color-link: #0058cc;
-  --color-link-hover: #0056b3;
-  --color-navbar-bg: #123a6f;
+  --color-link: #00628c;
+  --color-link-hover: #004099;
+  --color-navbar-bg: rgb(0 64 153 / 4%);
   --color-anchor: #00a21a;
   --color-dt-anchor: #8bff96;
-  --color-border: rgba(0, 0, 0, .15);
-  --color-border-soft: rgba(0, 0, 0, .05);
+  --color-border: #cad9e6;
+  --color-border-soft: #dce6ef;
   --color-code-button-bg: var(--color-page);
   --color-code-block-bg: rgba(0, 0, 0, .03);
   --color-code: #4155bd;
   --color-dt-bg: #123a6f;
   --color-dt-sub-bg: #4b607a;
   --color-dt-target-bg: #e09028;
-  --color-footer-bg: rgba(0, 0, 0, .03);
-  --color-footer-text: rgba(0, 0, 0, .2);
-  --color-footer-link: rgba(0, 0, 0, .35);
+  --color-footer-bg: #eaf1f8;
+  --color-footer-text: #435c70;
+  --color-footer-link: #00628c;
   --color-syntax-text: #4f5c72;
   --color-syntax-comment: #998;
   --color-syntax-keyword: #333;
@@ -55,35 +55,38 @@
   --color-syntax-change: #0086b3;
   --shadow-soft: 0 2px 3px 0 rgba(0, 0, 0, .05);
   --shadow-nav: 2px 0 45px 0 rgba(0, 0, 0, .05);
+  --nav-wordmark: url("../img/rainmeter-logo-light.svg");
+  --bg-glow-left: rgb(45 131 220 / 3%);
+  --bg-glow-right: rgb(29 116 210 / 6%);
 }
 
 :root[data-theme="dark"] {
   --color-scheme: dark;
-  --color-page: #0c0d0f;
+  --color-page: #06131f;
   --color-search-bg: var(--color-page);
-  --color-surface: #111316;
-  --color-surface-alt: #191c20;
+  --color-surface: #0b2032;
+  --color-surface-alt: #102838;
   --color-surface-muted: rgba(255, 255, 255, .03);
-  --color-text: #b5b8bd;
-  --color-text-muted: #9da1a7;
-  --color-heading: #7ab7ff;
-  --color-heading-subtle: #d9dcdf;
-  --color-link: #66a6ff;
-  --color-link-hover: #a8ccff;
-  --color-navbar-bg: #081d39;
+  --color-text: #e8f4fa;
+  --color-text-muted: #9aafbf;
+  --color-heading: #e8f4fa;
+  --color-heading-subtle: #b2eafa;
+  --color-link: #86def7;
+  --color-link-hover: #45c3ed;
+  --color-navbar-bg: #05101a;
   --color-anchor: #6bd982;
   --color-dt-anchor: #b8ffc1;
-  --color-border: rgba(255, 255, 255, .12);
-  --color-border-soft: rgba(255, 255, 255, .07);
+  --color-border: #1b3447;
+  --color-border-soft: #152a3a;
   --color-code-button-bg: var(--color-page);
   --color-code-block-bg: rgba(255, 255, 255, .025);
-  --color-code: #d7defd;
+  --color-code: #b5e6f5;
   --color-dt-bg: #103957;
-  --color-dt-sub-bg: #272d35;
+  --color-dt-sub-bg: #162e42;
   --color-dt-target-bg: #784914;
-  --color-footer-bg: #000;
-  --color-footer-text: rgba(255, 255, 255, .35);
-  --color-footer-link: rgba(255, 255, 255, .55);
+  --color-footer-bg: #05101a;
+  --color-footer-text: #9aafbf;
+  --color-footer-link: #86def7;
   --color-syntax-text: #fff;
   --color-syntax-comment: #fff;
   --color-syntax-keyword: #fff;
@@ -103,18 +106,24 @@
   --color-syntax-change: rgba(0, 129, 200, .28);
   --shadow-soft: 0 2px 3px 0 rgba(0, 0, 0, .22);
   --shadow-nav: 2px 0 45px 0 rgba(0, 0, 0, .35);
+  --nav-wordmark: url("../img/rainmeter-logo.svg");
+  --bg-glow-left: rgb(0 64 153 / 7%);
+  --bg-glow-right: rgb(0 64 153 / 18%);
 }
 
 body {
   height: 100%;
-  font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  font-size: 15px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
   display: -ms-flexbox;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   color: var(--color-text);
-  background-color: var(--color-page);
+  background:
+    radial-gradient(ellipse 46% 360px at left top, var(--bg-glow-left), transparent),
+    radial-gradient(ellipse 65% 480px at 83% 190px, var(--bg-glow-right), transparent 85%),
+    var(--color-page);
   -ms-flex-direction: column;
   overflow-x: hidden;
   overflow-y: scroll;
@@ -124,7 +133,6 @@ b {
 }
 p {
   line-height: 1.6em;
-  word-spacing: .05em;
 }
 a {
   color: var(--color-link);
@@ -136,7 +144,7 @@ a:hover, a:focus {
   text-decoration-color: currentColor;
 }
 footer {
-  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-weight: 600;
   font-size: 0.8rem;
   padding-top: 1.5rem;
@@ -170,10 +178,10 @@ footer a:hover, footer a:focus {
   outline: none;
 }
 blockquote {
-  color: #868e96;
+  color: var(--color-text-muted);
 }
 .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
-  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   margin-top: .8rem;
   margin-bottom: .8rem;
 }
@@ -274,7 +282,7 @@ blockquote {
 }
 
 /* .alert-box1 {
-	font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 	font-size: 15px;
 	color:#986500;
 	padding:.75rem 1.25rem;
@@ -289,7 +297,7 @@ blockquote {
 }
 	
 .alert-box2 {
-	font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 	font-size: 15px;	
 	padding:.75rem 1.25rem;
 	margin-bottom:1rem;
@@ -302,58 +310,95 @@ blockquote {
 	color:#46767e;
 } */
 
+.docs-landing {
+  padding-block-end: 80px;
+}
+
 /* Navbar */
 
-.navbar {
-  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  padding: 1.5rem 0 !important;
+.site-container {
+  width: min(1200px, calc(100% - 80px));
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.site-header-band {
   background-color: var(--color-navbar-bg);
+  position: relative;
   z-index: 2;
 }
-.navbar button:focus {
-  outline: none;
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 104px;
 }
-.navbar .dropdown-divider {
-  margin-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, .4);
+.site-brand {
+  width: min(230px, 100%);
+  aspect-ratio: 307 / 80;
+  background: var(--nav-wordmark) left center / contain no-repeat;
 }
-.navbar li>a {
-  font-size: 1.2rem;
-  padding-top: .5rem;
-  padding-bottom: .5rem;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+.site-header nav {
+  display: flex;
+  gap: 32px;
 }
-.navbar li>a:hover {
-  color: rgba(255, 255, 255, .85) !important;
+.site-header nav a {
+  font-size: 1rem;
+  color: var(--color-text-muted);
 }
-.navbar-nav {
-  margin-top: .5rem;
+/* Reserve the active label's width without adding height. */
+.site-header nav a::after {
+  content: attr(data-label);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
 }
-.navbar-brand {
-  padding: 0;
+.site-header nav a[aria-current] {
+  color: var(--color-link);
+  font-weight: 600;
 }
-.navbar-brand img {
-  width: 201px;
-  image-rendering: -webkit-optimize-contrast;
+.site-header nav a:hover {
+  color: var(--color-link-hover);
+  text-decoration: none;
 }
-@media (min-width: 992px) {
-  .navbar ul>li>a {
-    font-size: 1rem;
-    padding-right: 0 !important;
-    padding-left: 2.5rem !important;
+.site-header a:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 4px;
+}
+@media (max-width: 1000px) {
+  .site-container {
+    width: calc(100% - 48px);
   }
 }
-@media (max-width: 991px) {
-  .navbar-expand-lg>.container, .navbar-expand-lg>.container-fluid {
-    padding-right: 15px;
-    padding-left: 15px;
+@media (max-width: 700px) {
+  .site-container {
+    width: calc(100% - 40px);
+  }
+  .site-header {
+    min-height: 110px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding-block: 16px;
+  }
+  .site-header nav {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px clamp(10px, 3vw, 22px);
+  }
+  .site-header nav a {
+    font-size: 0.875rem;
   }
 }
 
 /* Docs side navigation */
 
 .docs-nav {
-  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: .92rem;
   position: fixed;
   z-index: 2;
@@ -506,7 +551,7 @@ blockquote {
 */
 
 .exampleprev {
-  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: .74rem;
   display: inline-block;
   margin-top: .5rem;
@@ -868,7 +913,7 @@ dt:hover > .heading-anchor {
 /* Release notes */
 
 .badge {
-  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 12px;
 }
 .badge-added {
@@ -1061,7 +1106,7 @@ table#quickjump td {
   -ms-flex-pack: center;
   justify-content: center;
   flex-direction: column;
-  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 .error404 h1 {
   font-size: 10rem;
