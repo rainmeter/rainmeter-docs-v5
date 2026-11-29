@@ -67,7 +67,7 @@
   --color-surface: #0b2032;
   --color-surface-alt: #102838;
   --color-surface-muted: rgba(255, 255, 255, .03);
-  --color-text: #e8f4fa;
+  --color-text: var(--color-text-muted);
   --color-text-muted: #9aafbf;
   --color-heading: #e8f4fa;
   --color-heading-subtle: #b2eafa;
