@@ -22,7 +22,7 @@
   --color-heading-subtle: #354b60;
   --color-link: #0871ae;
   --color-link-hover: #004099;
-  --color-navbar-bg: rgb(0 64 153 / 6%);
+  --color-navbar-bg: color-mix(in srgb, #004099 6%, var(--color-page));
   --color-anchor: #00a21a;
   --color-dt-anchor: #8bff96;
   --color-border: #cad9e6;
@@ -33,7 +33,6 @@
   --color-dt-bg: #123a6f;
   --color-dt-sub-bg: #4b607a;
   --color-dt-target-bg: #e09028;
-  --color-footer-bg: rgb(0 64 153 / 4%);
   --color-footer-text: #435c70;
   --color-footer-link: var(--color-link);
   --color-syntax-text: #4f5c72;
@@ -56,8 +55,6 @@
   --shadow-soft: 0 2px 3px 0 rgba(0, 0, 0, .05);
   --shadow-nav: 2px 0 45px 0 rgba(0, 0, 0, .05);
   --nav-wordmark: url("../img/rainmeter-logo-light.svg");
-  --bg-glow-left: rgb(45 131 220 / 3%);
-  --bg-glow-right: rgb(29 116 210 / 6%);
 }
 
 :root[data-theme="dark"] {
@@ -74,7 +71,7 @@
   --color-heading-subtle: #b2eafa;
   --color-link: #1da5df;
   --color-link-hover: #45c3ed;
-  --color-navbar-bg: rgb(45 131 220 / 4%);
+  --color-navbar-bg: color-mix(in srgb, #2d83dc 4%, var(--color-page));
   --color-anchor: #6bd982;
   --color-dt-anchor: #b8ffc1;
   --color-border: #20344e;
@@ -85,7 +82,6 @@
   --color-dt-bg: #15365b;
   --color-dt-sub-bg: #192d46;
   --color-dt-target-bg: #784914;
-  --color-footer-bg: rgb(0 0 0 / 15%);
   --color-footer-text: var(--color-text-muted);
   --color-syntax-text: #fff;
   --color-syntax-comment: #fff;
@@ -107,11 +103,17 @@
   --shadow-soft: 0 2px 3px 0 rgba(0, 0, 0, .22);
   --shadow-nav: 2px 0 45px 0 rgba(0, 0, 0, .35);
   --nav-wordmark: url("../img/rainmeter-logo.svg");
-  --bg-glow-left: rgb(0 64 153 / 7%);
-  --bg-glow-right: rgb(0 64 153 / 18%);
 }
 
+html {
+  background-color: var(--color-navbar-bg);
+}
+
+
+
 body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   height: 100%;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 15px;
@@ -120,10 +122,7 @@ body {
   flex-direction: column;
   min-height: 100vh;
   color: var(--color-text);
-  background:
-    radial-gradient(ellipse 46% 360px at left top, var(--bg-glow-left), transparent),
-    radial-gradient(ellipse 65% 480px at 83% 190px, var(--bg-glow-right), transparent 85%),
-    var(--color-page);
+  background: var(--color-page);
   -ms-flex-direction: column;
   overflow-x: hidden;
   overflow-y: scroll;
@@ -148,9 +147,9 @@ footer {
   font-weight: 400;
   font-size: 0.8rem;
   padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
   color: var(--color-footer-text);
-  background-color: var(--color-footer-bg);
+  background-color: var(--color-navbar-bg);
   border-block-start: 1px solid color-mix(in srgb, var(--color-border) 30%, transparent);
 }
 footer a {
@@ -301,7 +300,7 @@ blockquote {
 	padding:.75rem 1.25rem;
 	margin-bottom:1rem;
 	border:1px solid transparent;
-	border-radius:.25rem;
+	border-radius:2px;
 	background-color:#fff3cd;
 }
 
@@ -315,7 +314,7 @@ blockquote {
 	padding:.75rem 1.25rem;
 	margin-bottom:1rem;
 	border:1px solid transparent;
-	border-radius:.25rem;
+	border-radius:2px;
 	background-color:#d1ecf1;
 }
 
@@ -337,6 +336,7 @@ blockquote {
   padding-inline: 0;
 }
 .site-header-band {
+  padding-block-start: env(safe-area-inset-top);
   background-color: var(--color-navbar-bg);
   border-block-end: 1px solid color-mix(in srgb, var(--color-border) 30%, transparent);
   position: relative;
@@ -417,12 +417,12 @@ blockquote {
   font-size: .92rem;
   position: fixed;
   z-index: 2;
-  top: 0;
+  top: env(safe-area-inset-top);
   left: -20rem;
   overflow-x: hidden;
   overflow-y: scroll;
   width: 20rem;
-  height: 100vh;
+  height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   transform: translateZ(0);
   background-color: var(--color-page);
   box-shadow: var(--shadow-nav);
@@ -538,7 +538,10 @@ blockquote {
 }
 .docs-nav-button.sticky {
   position: fixed;
-  top: 0;
+  top: env(safe-area-inset-top);
+  left: env(safe-area-inset-left);
+  right: env(safe-area-inset-right);
+  width: auto;
 }
 .docs-nav-button svg {
   display: block;
@@ -578,7 +581,7 @@ blockquote {
   margin-bottom: .5rem;
   padding: .5rem;
   border: 1px solid var(--color-border);
-  border-radius: .25rem;
+  border-radius: 2px;
   background-color: var(--color-surface-alt);
 }
 .exampleprev.full-mobile {
@@ -656,7 +659,7 @@ pre {
   -moz-tab-size: 4;
   tab-size: 4;
   border: 1px solid var(--color-border-soft);
-  border-radius: .25rem;
+  border-radius: 2px;
   background-color: var(--color-code-block-bg);
   -webkit-tab-size: 4;
 }
@@ -731,8 +734,8 @@ pre code {
   width: 100%;
   padding: .25rem .7rem;
   color: #fff;
-  border-top-left-radius: .25rem;
-  border-top-right-radius: .25rem;
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
   background-color: var(--color-dt-bg);
   background-size: 150%;
   text-shadow: 0 2px 3px rgba(0, 0, 0, .1);
@@ -790,8 +793,8 @@ pre code {
   word-spacing: .05em;
   border: 1px solid var(--color-border);
   border-top: 0 solid transparent;
-  border-bottom-right-radius: .25rem;
-  border-bottom-left-radius: .25rem;
+  border-bottom-right-radius: 2px;
+  border-bottom-left-radius: 2px;
   box-shadow: var(--shadow-soft);
 }
 .docs-content ul {
@@ -826,7 +829,7 @@ pre code {
   margin: .5rem 0 1rem;
   padding: .75rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: .4rem;
+  border-radius: 4px;
   background: var(--color-surface-alt);
 }
 .docs-content .skin-categories summary {
@@ -856,7 +859,7 @@ pre code {
 .docs-content .skin-category-list a {
   display: block;
   padding: .35rem .5rem;
-  border-radius: .25rem;
+  border-radius: 2px;
 }
 .docs-content .skin-category-list a:hover {
   background: var(--color-surface-muted);
@@ -1087,7 +1090,7 @@ pre .chunk {
   margin: 0;
   padding: .2rem .4rem;
   color: var(--color-text);
-  border-radius: .25rem;
+  border-radius: 2px;
   background-color: var(--color-surface-alt);
 }
 input[type=range][orient=vertical] {
@@ -1127,10 +1130,7 @@ table#quickjump td {
   display: flex;
   text-align: center;
   color: rgb(255, 255, 255);
-  background-image: -webkit-gradient(linear, left top, left bottom, from(rgb(25, 81, 155)), to(rgb(9, 180, 206)));
-  background-image: -webkit-linear-gradient(top, rgb(25, 81, 155), rgb(9, 180, 206));
-  background-image: -o-linear-gradient(top, rgb(25, 81, 155), rgb(9, 180, 206));
-  background-image: linear-gradient(to bottom, rgb(25, 81, 155), rgb(9, 180, 206));
+  background-color: #19519b;
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
