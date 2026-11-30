@@ -31,7 +31,8 @@ function toggleClass(elem, className) {
 		if (toggle) {
 			var isDark = theme == 'dark';
 			toggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-			toggle.innerHTML = '<i class="fas ' + (isDark ? 'fa-sun' : 'fa-moon') + '" aria-hidden="true"></i> <span>' + (isDark ? 'Light theme' : 'Dark theme') + '</span>';
+			toggle.dataset.nextTheme = isDark ? 'light' : 'dark';
+			toggle.querySelector('span').textContent = isDark ? 'Light theme' : 'Dark theme';
 		}
 	}
 
