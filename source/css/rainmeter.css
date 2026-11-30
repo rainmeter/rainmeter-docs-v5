@@ -62,30 +62,31 @@
 
 :root[data-theme="dark"] {
   --color-scheme: dark;
-  --color-page: #06131f;
+  --color-page: #071222;
   --color-search-bg: var(--color-page);
-  --color-surface: #0b2032;
-  --color-surface-alt: #102838;
+  --color-surface: #0d1d33;
+  --color-surface-alt: #14283f;
   --color-surface-muted: rgba(255, 255, 255, .03);
   --color-text: var(--color-text-muted);
-  --color-text-muted: #9aafbf;
-  --color-heading: #e8f4fa;
+  --color-text-muted: #9eafc6;
+  --color-heading: #eaf2fc;
+  /* Accent and tint colors come from the dark wordmark SVG gradient stops. */
   --color-heading-subtle: #b2eafa;
-  --color-link: #6dc3db;
+  --color-link: #1da5df;
   --color-link-hover: #45c3ed;
-  --color-navbar-bg: #05101a;
+  --color-navbar-bg: #060f1d;
   --color-anchor: #6bd982;
   --color-dt-anchor: #b8ffc1;
-  --color-border: #1b3447;
-  --color-border-soft: #152a3a;
+  --color-border: #20344e;
+  --color-border-soft: #182a40;
   --color-code-button-bg: var(--color-page);
   --color-code-block-bg: rgba(255, 255, 255, .025);
   --color-inline-code-bg: var(--color-surface-alt);
-  --color-dt-bg: #103957;
-  --color-dt-sub-bg: #162e42;
+  --color-dt-bg: #15365b;
+  --color-dt-sub-bg: #192d46;
   --color-dt-target-bg: #784914;
   --color-footer-bg: rgb(0 0 0 / 15%);
-  --color-footer-text: #9aafbf;
+  --color-footer-text: var(--color-text-muted);
   --color-syntax-text: #fff;
   --color-syntax-comment: #fff;
   --color-syntax-keyword: #fff;
@@ -697,6 +698,9 @@ pre code {
   .docs-content {
     margin-top: 0;
   }
+}
+:root[data-theme="dark"] .docs-content hr {
+  border-top-color: #3d5573;
 }
 .docs-content dt.sub {
   background-color: var(--color-dt-sub-bg);
