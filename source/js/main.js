@@ -142,7 +142,7 @@ function toggleClass(elem, className) {
 	})
 }));
 
-// Add controls above the scrollable code.
+// Add controls to highlighted code blocks.
 document.querySelectorAll('.highlight').forEach((block) => {
 	const code = block.querySelector('.code pre') || block.querySelector('pre');
 	if (!code) {

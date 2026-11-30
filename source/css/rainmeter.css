@@ -671,6 +671,7 @@ div.line {
   max-height: none;
 }
 .highlight {
+  position: relative;
   background-color: var(--color-code-block-bg);
   border: 1px solid var(--color-border-soft);
   border-radius: 4px;
@@ -692,13 +693,19 @@ div.line {
   background-color: transparent;
   border: 0;
 }
+.highlight:has(.code-actions) pre {
+  padding-inline-end: 6rem;
+}
+.highlight:has(.code-actions > .download) pre {
+  padding-inline-end: 10rem;
+}
 .code-actions {
+  position: absolute;
+  inset-block-start: .35rem;
+  inset-inline-end: .55rem;
   display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
+  align-items: center;
   gap: .25rem;
-  padding: .2rem .4rem;
-  border-bottom: 1px solid var(--color-border-soft);
 }
 .code-actions > :is(a, button) {
   padding: .2rem .45rem;
