@@ -142,48 +142,39 @@ function toggleClass(elem, className) {
 	})
 }));
 
-// Add 'Copy' and 'Download' buttons to <pre> blocks.
-(function() {
-	var divs = document.getElementsByClassName('highlight');
-	for (var i = 0; div = divs[i]; ++i) {
-		var selectA = document.createElement('a');
-		selectA.innerHTML = 'Copy';
-
-		// Force the 'Copy' button to use the same color as 'Download' button via bootstrap
-		selectA.href= 'javascript:void(0);';
-
-		var pre = div.getElementsByTagName('pre')[0];
-		var scrollWidth = pre.offsetWidth - pre.clientWidth;
-
-		selectA.style.right = scrollWidth + 'px';
-		if (scrollWidth > 2) {
-			selectA.style.borderRight = 0;
-		}
-		else {
-			selectA.style.borderRight = '.05rem';
-			selectA.style.borderTopRightRadius = '.25rem';
-		}
-
-		selectA.style.top += 1 + 'px';
-
-		selectA.onclick = function() {
-			const pre = this.parentNode.firstChild;
-			const button = this;
-			navigator.clipboard.writeText(pre.innerText).then(() => {
-				button.innerHTML = '<span style="visibility: hidden;">Copy</span><span style="position: absolute; left: 0; right: 0; text-align: center;">&#10003;</span>';
-				window.setTimeout(() => button.innerHTML = 'Copy', 1500);
-			});
-		};
-
-		div.appendChild(selectA);
-
-		var downloadA = div.previousElementSibling;
-		if (downloadA && downloadA.className == 'download') {
-			downloadA.innerHTML = 'Download';
-			downloadA.style.right = scrollWidth + selectA.offsetWidth + 'px';
-			downloadA.style.borderRight = 0;
-			downloadA.style.top = 1 + 'px';
-			div.appendChild(downloadA);
-		}
+// Add controls above the scrollable code.
+document.querySelectorAll('.highlight').forEach((block) => {
+	const code = block.querySelector('.code pre') || block.querySelector('pre');
+	if (!code) {
+		return;
 	}
-})();
+
+	const actions = document.createElement('div');
+	actions.className = 'code-actions';
+
+	const download = block.previousElementSibling;
+	if (download && download.matches('a.download')) {
+		download.textContent = 'Download';
+		actions.appendChild(download);
+	}
+
+	const copy = document.createElement('button');
+	copy.type = 'button';
+	copy.textContent = 'Copy';
+	copy.setAttribute('aria-live', 'polite');
+	let resetLabel;
+	copy.addEventListener('click', async () => {
+		try {
+			await navigator.clipboard.writeText(code.innerText);
+			copy.textContent = 'Copied';
+		} catch {
+			copy.textContent = 'Copy failed';
+		}
+		window.clearTimeout(resetLabel);
+		resetLabel = window.setTimeout(() => {
+			copy.textContent = 'Copy';
+		}, 1500);
+	});
+	actions.appendChild(copy);
+	block.prepend(actions);
+});
