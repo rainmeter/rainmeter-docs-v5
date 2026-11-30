@@ -22,7 +22,7 @@
   --color-heading-subtle: #354b60;
   --color-link: #0871ae;
   --color-link-hover: #004099;
-  --color-navbar-bg: rgb(0 64 153 / 4%);
+  --color-navbar-bg: rgb(0 64 153 / 6%);
   --color-anchor: #00a21a;
   --color-dt-anchor: #8bff96;
   --color-border: #cad9e6;
@@ -33,7 +33,7 @@
   --color-dt-bg: #123a6f;
   --color-dt-sub-bg: #4b607a;
   --color-dt-target-bg: #e09028;
-  --color-footer-bg: var(--color-navbar-bg);
+  --color-footer-bg: rgb(0 64 153 / 4%);
   --color-footer-text: #435c70;
   --color-footer-link: var(--color-link);
   --color-syntax-text: #4f5c72;
@@ -74,7 +74,7 @@
   --color-heading-subtle: #b2eafa;
   --color-link: #1da5df;
   --color-link-hover: #45c3ed;
-  --color-navbar-bg: #060f1d;
+  --color-navbar-bg: rgb(45 131 220 / 4%);
   --color-anchor: #6bd982;
   --color-dt-anchor: #b8ffc1;
   --color-border: #20344e;
