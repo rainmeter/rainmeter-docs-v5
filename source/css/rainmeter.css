@@ -145,7 +145,7 @@ a:hover, a:focus {
 }
 footer {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 0.8rem;
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
@@ -154,7 +154,6 @@ footer {
   border-block-start: 1px solid color-mix(in srgb, var(--color-border) 30%, transparent);
 }
 footer a {
-  font-weight: 600;
   color: var(--color-footer-link);
 }
 footer a:hover, footer a:focus {
@@ -167,7 +166,6 @@ footer a:hover, footer a:focus {
   padding: 0;
   border: 0;
   font: inherit;
-  font-weight: 400;
   color: inherit;
   background: transparent;
   cursor: pointer;
