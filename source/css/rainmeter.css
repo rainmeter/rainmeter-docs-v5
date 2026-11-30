@@ -325,7 +325,8 @@ blockquote {
 	color:#46767e;
 } */
 
-.docs-landing {
+#content.docs-landing {
+  margin-block-end: 0;
   padding-block-end: 80px;
 }
 
@@ -709,6 +710,7 @@ pre code {
 
 .docs-content {
   margin-top: 4.5rem;
+  padding-block-end: 40px;
 }
 @media (min-width: 991px) {
   .docs-content {
@@ -902,12 +904,14 @@ dt:hover > .heading-anchor {
 
 .docs-index .card {
   width: 100%;
-  margin-bottom: .75rem;
   transition: all .2s ease-in-out;
   text-decoration: none;
   color: var(--color-text-muted);
   background-color: var(--color-surface);
   border-color: var(--color-border);
+}
+.docs-index .card + .card {
+  margin-block-start: .75rem;
 }
 :root:not([data-theme="dark"]) .docs-index .card {
   background-color: rgb(255 255 255 / 28%);
