@@ -24,14 +24,15 @@
   --color-link-hover: #004099;
   --color-navbar-bg: color-mix(in srgb, #004099 6%, var(--color-page));
   --color-anchor: #00a21a;
-  --color-dt-anchor: #8bff96;
   --color-border: #cad9e6;
   --color-border-soft: #dce6ef;
   --color-code-block-bg: var(--color-surface);
   --color-inline-code-bg: #dceaf6;
-  --color-dt-bg: #123a6f;
+  --color-dt-bg: #0871ae;
+  --color-dt-text: #fff;
   --color-dt-sub-bg: #4b607a;
   --color-dt-target-bg: #e09028;
+  --color-dt-target-text: #102334;
   --color-footer-text: #435c70;
   --color-footer-link: var(--color-link);
   --color-syntax-text: #4f5c72;
@@ -72,14 +73,15 @@
   --color-link-hover: #45c3ed;
   --color-navbar-bg: color-mix(in srgb, #2d83dc 4%, var(--color-page));
   --color-anchor: #6bd982;
-  --color-dt-anchor: #b8ffc1;
   --color-border: #20344e;
   --color-border-soft: #182a40;
   --color-code-block-bg: rgba(255, 255, 255, .025);
   --color-inline-code-bg: var(--color-surface-alt);
-  --color-dt-bg: #15365b;
+  --color-dt-bg: #1998cd;
+  --color-dt-text: #0d1d33;
   --color-dt-sub-bg: #192d46;
   --color-dt-target-bg: #784914;
+  --color-dt-target-text: #fff;
   --color-footer-text: var(--color-text-muted);
   --color-syntax-text: #fff;
   --color-syntax-comment: #fff;
@@ -737,6 +739,7 @@ pre code {
 }
 .docs-content dt.sub {
   background-color: var(--color-dt-sub-bg);
+  color: #fff;
 }
 .docs-content dt {
   display: flex;
@@ -747,12 +750,10 @@ pre code {
   line-height: 1.5rem;
   width: 100%;
   padding: .25rem .7rem;
-  color: #fff;
-  border-top-left-radius: 2px;
-  border-top-right-radius: 2px;
+  color: var(--color-dt-text);
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
   background-color: var(--color-dt-bg);
-  background-size: 150%;
-  text-shadow: 0 2px 3px rgba(0, 0, 0, .1);
 }
 .docs-content dd + dt {
   margin-top: 1rem;
@@ -779,6 +780,7 @@ pre code {
 
 .docs-content dt:target {
   background-color: var(--color-dt-target-bg);
+  color: var(--color-dt-target-text);
 }
 .docs-content dt code {
   font-family: Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
@@ -786,9 +788,6 @@ pre code {
   padding: 0;
   color: inherit;
   background-color: transparent;
-}
-.docs-content dt code b {
-  color: #fff;
 }
 .docs-content dt small {
   font-size: 95%;
@@ -893,7 +892,7 @@ pre code {
 }
 
 dt .heading-anchor {
-  color: var(--color-dt-anchor);
+  color: inherit;
   user-select: none;
 }
 
@@ -911,7 +910,7 @@ span:hover > .heading-anchor {
 }
 
 dt:hover > .heading-anchor {
-  color: var(--color-dt-anchor);
+  color: inherit;
   user-select: none;
 }
 
