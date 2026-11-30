@@ -28,7 +28,7 @@
   --color-border-soft: #dce6ef;
   --color-code-block-bg: var(--color-surface);
   --color-inline-code-bg: #dceaf6;
-  --color-dt-bg: #0871ae;
+  --color-dt-bg: #075787;
   --color-dt-text: #fff;
   --color-dt-sub-bg: #4b607a;
   --color-dt-target-bg: #e09028;
@@ -77,8 +77,8 @@
   --color-border-soft: #182a40;
   --color-code-block-bg: rgba(255, 255, 255, .025);
   --color-inline-code-bg: var(--color-surface-alt);
-  --color-dt-bg: #1998cd;
-  --color-dt-text: #0d1d33;
+  --color-dt-bg: #064166;
+  --color-dt-text: #d1dfed;
   --color-dt-sub-bg: #192d46;
   --color-dt-target-bg: #784914;
   --color-dt-target-text: #fff;
@@ -800,7 +800,6 @@ pre code {
   font-size: 95%;
   line-height: 1.5rem;
   float: right;
-  opacity: .9;
 }
 .docs-content dt small code {
   font-size: 90%;
