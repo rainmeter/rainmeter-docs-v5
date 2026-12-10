@@ -150,6 +150,7 @@ public static void ExecuteBang(IntPtr data, [MarshalAs(UnmanagedType.LPWStr)] st
 	<dd>
 		<p>Optional exported callback available with Rainmeter 5.0. Called when the skin's effective scale, transparency, click-through setting or draggable setting changes. <code>data</code> is the plugin's measure data and <code>rm</code> is the plugin measure pointer.</p>
 		<p>The setting values are <code>0</code> Scale, <code>1</code> Transparency, <code>2</code> ClickThrough and <code>3</code> Draggable. The native enum has an 8-bit underlying type, represented here as <code>byte</code>.</p>
+		<p>Plugin API version 3 also reports <code>4</code> (<code>Rainmeter.SkinSettingChange.ZPosition</code>) when the skin\'s Z-position setting changes. Read the new setting with <a href="!plugin/csharp/api/#GetSkinZPos"><code>GetSkinZPos</code></a>.</p>
 		<p>Query the current value through the <a href="!plugin/csharp/api/#SkinSettings">skin scale and settings API</a>. Read the initial values during Initialize or Reload as well; do not rely on receiving a callback for initialization.</p>
 ``` cs
 [DllExport]

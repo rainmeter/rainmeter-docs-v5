@@ -316,12 +316,12 @@ RmLogF(rm, LOG_NOTICE, L"I am a '%s' log message with a source", notice.c_str())
 	</dd>
 </dl>
 
-<h2 id="SkinSettings">Skin scale and settings (API version 2)</h2>
+<h2 id="SkinSettings">Skin scale and settings</h2>
 <p>Use an API header that includes the Rainmeter 5.0 interfaces. Each query takes the plugin measure pointer <code>rm</code>. Use <a href="!plugin/cpp/#HandleSkinSettingChange">HandleSkinSettingChange</a> to react when a setting changes.</p>
 <dl>
 	<dt id="RmApiVersion"><code>RmApiVersion</code> <small><code>int RmApiVersion()</code></small></dt>
 	<dd>
-		<p>Returns the plugin API version. API version 2 provides the skin setting queries below. On older versions of Rainmeter, the current wrapper returns 1.</p>
+		<p>Returns the plugin API version. API version 2 added the scale, transparency, click-through and draggable queries. API version 3 adds the Z-position query. On older versions of Rainmeter, the current wrapper returns 1.</p>
 	</dd>
 	<dt id="GetSkinScale"><code>RmGetSkinScale</code> <small><code>float RmGetSkinScale(void* rm)</code></small></dt>
 	<dd>
@@ -346,5 +346,9 @@ RmLogF(rm, LOG_NOTICE, L"I am a '%s' log message with a source", notice.c_str())
 	<dt id="GetSkinDraggable"><code>RmGetSkinDraggable</code> <small><code>bool RmGetSkinDraggable(void* rm)</code></small></dt>
 	<dd>
 		<p>Returns whether the skin is set to be draggable. With the current API wrapper on Rainmeter versions before API version 2, returns <code>true</code>.</p>
+	</dd>
+	<dt id="GetSkinZPos"><code>RmGetSkinZPos</code> <small><code>int RmGetSkinZPos(void* rm)</code></small></dt>
+	<dd>
+		<p>Available in plugin API version 3. Returns the configured skin Z-position as an integer using the same values as <a href="/manual/bangs/#ZPos">!ZPos</a>. With the current SDK on older API versions, returns <code>0</code> (Normal). Use <code>RmApiVersion() &gt;= 3</code> to check whether the host supports the query.</p>
 	</dd>
 </dl>

@@ -143,6 +143,7 @@ PLUGIN_EXPORT void ExecuteBang(void* data, LPCWSTR args)
 	<dd>
 		<p>Optional exported callback available with Rainmeter 5.0. Called when the skin's effective scale, transparency, click-through setting or draggable setting changes. <code>data</code> is the plugin's measure data and <code>rm</code> is the plugin measure pointer.</p>
 		<p>The setting values are <code>0</code> Scale, <code>1</code> Transparency, <code>2</code> ClickThrough and <code>3</code> Draggable. These are named by the <code>RmSkinSettingChange</code> enum in RainmeterAPI.h.</p>
+		<p>Plugin API version 3 also reports <code>4</code> (<code>RmSkinSettingChange::ZPosition</code>) when the skin\'s Z-position setting changes. Read the new setting with <a href="!plugin/cpp/api/#GetSkinZPos"><code>RmGetSkinZPos</code></a>.</p>
 		<p>Query the current value through the <a href="!plugin/cpp/api/#SkinSettings">skin scale and settings API</a>. Read the initial values during Initialize or Reload as well; do not rely on receiving a callback for initialization.</p>
 ``` cpp
 PLUGIN_EXPORT void HandleSkinSettingChange(void* data, void* rm, RmSkinSettingChange setting)

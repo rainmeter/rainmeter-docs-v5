@@ -277,12 +277,12 @@ API.LogF(API.LogType.Notice, "I am a '{0}' log message with a source", notice);
 	</dd>
 </dl>
 
-<h2 id="SkinSettings">Skin scale and settings (API version 2)</h2>
+<h2 id="SkinSettings">Skin scale and settings</h2>
 <p>Use a RainmeterAPI.cs version that includes the Rainmeter 5.0 interfaces. These are instance methods on the plugin's <code>Rainmeter.API</code> object. See <a href="!plugin/csharp/#HandleSkinSettingChange">HandleSkinSettingChange</a> for setting-change notifications.</p>
 <dl>
 	<dt id="GetApiVersion"><code>GetApiVersion</code> <small><code>static int GetApiVersion()</code></small></dt>
 	<dd>
-		<p>Returns the plugin API version. API version 2 provides the skin setting queries below. On older versions of Rainmeter, the current wrapper returns 1. The C# method is called as <code>Rainmeter.API.GetApiVersion()</code>.</p>
+		<p>Returns the plugin API version. API version 2 added the scale, transparency, click-through and draggable queries. API version 3 adds the Z-position query. On older versions of Rainmeter, the current wrapper returns 1. The C# method is called as <code>Rainmeter.API.GetApiVersion()</code>.</p>
 	</dd>
 	<dt id="GetSkinScale"><code>GetSkinScale</code> <small><code>float GetSkinScale()</code></small></dt>
 	<dd>
@@ -307,5 +307,9 @@ API.LogF(API.LogType.Notice, "I am a '{0}' log message with a source", notice);
 	<dt id="GetSkinDraggable"><code>GetSkinDraggable</code> <small><code>bool GetSkinDraggable()</code></small></dt>
 	<dd>
 		<p>Returns whether the skin is set to be draggable. With the current API wrapper on Rainmeter versions before API version 2, returns <code>true</code>.</p>
+	</dd>
+	<dt id="GetSkinZPos"><code>GetSkinZPos</code> <small><code>int GetSkinZPos()</code></small></dt>
+	<dd>
+		<p>Available in plugin API version 3. Returns the configured skin Z-position as an integer using the same values as <a href="/manual/bangs/#ZPos">!ZPos</a>. With the current SDK on older API versions, returns <code>0</code> (Normal). Use <code>Rainmeter.API.GetApiVersion() &gt;= 3</code> to check whether the host supports the query.</p>
 	</dd>
 </dl>
