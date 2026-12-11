@@ -38,32 +38,20 @@ title: 'Manage'
 
 <p><b>There are four main areas in this tab.</b></p>
 
-<div class="exampleprev float-right">
-	<a href="!img/user-interface/Skins02.png" data-fancybox><img src="!img/user-interface/Skins02.png"></a>
-</div>
-
 <h3 id="SkinsList">The skins list</h3>
 <p>List of currently installed <a href="!skins/#FilesFolders">skins</a>. Rainmeter detects changes to the Skins folder and rescans the list when Manage is activated.</p>
 <p>The list consists of the <a href="!skins/#Config">config</a> folder for each skin, and the skin .ini files for each config.</p>
 
-<div class="next-to-float">
 <ul>
 <li>Clicking on a skin .ini file will make that skin active in the Manage tab.</li>
 <li>Double-clicking a skin .ini file will unload the skin if it is running, or load it if not.</li>
 <li>Right clicking on a config folder will allow opening the folder in Windows Explorer.</li>
 <li>Right clicking on a skin .ini file will allow loading, unloading or editing the skin.</li>
 </ul>
-</div>
 <p>Rainmeter automatically detects changes to the Skins folder. The skin list is rescanned when opening the context menu or activating the Manage dialog. The list is also updated when Rainmeter is refreshed.</p>
 
-<div style="clear: both;"></div>
-
-<div class="exampleprev float-right">
-	<a href="!img/user-interface/new-skin/NewSkin01a.png" data-fancybox><img src="!img/user-interface/new-skin/NewSkin01a.png"></a>
-</div>
-
-<div class="exampleprev float-right">
-	<a href="!img/user-interface/new-skin/NewSkin05.png" data-fancybox><img src="!img/user-interface/new-skin/NewSkin05.png"></a>
+<div class="exampleprev">
+	<a href="!img/user-interface/Skins02.png" data-fancybox><img src="!img/user-interface/Skins02.png" alt="The Skins tab with the installed skins list"></a>
 </div>
 
 <h3 id="CreateNewSkin">Create new skin</h3>
@@ -75,21 +63,25 @@ title: 'Manage'
 
 <p>See <a href="!user-interface/manage/new-skin/">New Skin</a> for details.</p>
 
-<div style="clear: both;"></div>
-
-<div class="exampleprev float-right">
-	<a href="!img/user-interface/Skins03.png" data-fancybox><img src="!img/user-interface/Skins03.png"></a>
+<div class="row">
+	<div class="col-md-6">
+		<div class="exampleprev">
+			<a href="!img/user-interface/new-skin/NewSkin01a.png" data-fancybox><img src="!img/user-interface/new-skin/NewSkin01a.png" alt="The Create new skin button in the Manage window"></a>
+		</div>
+	</div>
+	<div class="col-md-6">
+		<div class="exampleprev">
+			<a href="!img/user-interface/new-skin/NewSkin05.png" data-fancybox><img src="!img/user-interface/new-skin/NewSkin05.png" alt="The Create new skin dialog"></a>
+		</div>
+	</div>
 </div>
 
 <h3 id="ActiveSkins">Active skins</h3>
-<p>This pull-down will contain a list of all currently loaded and active skins in Rainmeter.<p>
+<p>This pull-down will contain a list of all currently loaded and active skins in Rainmeter.</p>
 <p>Clicking on a skin will make that skin active in the Manage tab.</p>
 
-<div style="clear: both;"></div>
-
-
-<div class="exampleprev float-right">
-	<a href="!img/user-interface/Skins04.png" data-fancybox><img src="!img/user-interface/Skins04.png"></a>
+<div class="exampleprev">
+	<a href="!img/user-interface/Skins03.png" data-fancybox><img src="!img/user-interface/Skins03.png" alt="The Skins tab with the Active skins list expanded"></a>
 </div>
 
 <h3 id="Metadata">Metadata</h3>
@@ -97,16 +89,16 @@ title: 'Manage'
 <p>This includes <b>Name</b>, <b>Config</b>, <b>Author</b>, <b>Version</b>, <b>License</b> and <b>Information</b> fields.</p>
 <p>If a skin does not contain a [Metadata] section, the <b>Add metadata</b> link in this area will add an empty section with all fields.</p>
 
-<div style="clear: both;"></div>
-
-<div class="exampleprev float-right">
-	<a href="!img/user-interface/Skins05.png" data-fancybox><img src="!img/user-interface/Skins05.png"></a>
+<div class="exampleprev">
+	<a href="!img/user-interface/Skins04.png" data-fancybox><img src="!img/user-interface/Skins04.png" alt="The selected skin’s metadata in the Manage window"></a>
 </div>
 
 <h3 id="SkinSettings">Skin Settings</h3>
 <p>For a selected active skin, shows the current values of various <a href="!settings/skin-sections/">settings</a>. Changes will immediately effect the skin on the desktop.</p>
 
-<div style="clear: both;"></div>
+<div class="exampleprev">
+	<a href="!img/user-interface/Skins05.png" data-fancybox><img src="!img/user-interface/Skins05.png" alt="The selected skin’s settings in the Manage window"></a>
+</div>
 
 <ul>
 <li><b>Coordinates</b>: The <a href="!settings/skin-sections/#WindowXY">window X and Y</a> location of the skin in virtualized desktop coordinates. See <a href="!settings/skin-sections/#WindowXY">WindowX / WindowY</a> for the coordinate system and DPI-override compatibility behavior.</li>
@@ -146,40 +138,31 @@ title: 'Manage'
 
 <p><b>There are two main areas in this tab.</b></p>
 
-<div class="exampleprev float-right">
-	<a href="!img/user-interface/Layouts02.png" data-fancybox><img src="!img/user-interface/Layouts02.png"></a>
-</div>
-
 <h3 id="SaveNewLayout">Save new layout</h3>
-<div class="next-to-float">
 <p>Enter the desired <b>Name:</b> and click <b>Save</b>.</p>
 <ul>
 <li><b>Save as empty layout</b><br>Removes all [ConfigName] sections before saving.</li>
 <li><b>Exclude unloaded skins</b><br>Removes all <b>inactive</b> [ConfigName] sections before saving.</li>
 <li><b>Include current wallpaper</b><br>Saves the current Windows desktop wallpaper with the layout.</li>
 </ul>
-</div>
-
-<div style="clear: both;"></div>
 
 <p><b>Note:</b> If an existing layout is selected from the <b>Saved layouts</b> list or typed in, saving will replace the existing saved layout with the current state.</p>
-<br>
 
-<div class="exampleprev float-right">
-	<a href="!img/user-interface/Layouts03.png" data-fancybox><img src="!img/user-interface/Layouts03.png"></a>
+<div class="exampleprev">
+	<a href="!img/user-interface/Layouts02.png" data-fancybox><img src="!img/user-interface/Layouts02.png" alt="The Save new layout controls"></a>
 </div>
 
 <h3 id="SavedLayouts"><b>Saved layouts</b></h3>
-<div class="next-to-float">
 <p>Click on any layout name in the list.</p>
 <ul>
 <li><b>Load</b><br>Loads the selected layout. If a Windows desktop wallpaper was saved with the layout, it will be applied to the desktop.</li>
 <li><b>Delete</b><br>Permanently deletes the saved layout.</li>
 <li><b>Edit</b><br>Edits the saved layout (Rainmeter.ini) file with the text editor associated with .ini files.</li>
 </ul>
-</div>
 
-<div style="clear: both;"></div>
+<div class="exampleprev">
+	<a href="!img/user-interface/Layouts03.png" data-fancybox><img src="!img/user-interface/Layouts03.png" alt="The Saved layouts list and controls"></a>
+</div>
 
 <p>Before loading a named layout, Rainmeter saves the current settings as <b>@Backup</b>. It preserves <a href="!settings/#Layouts">specific global options</a> when loading a layout. Loading <b>@Backup</b> restores the saved INI directly.</p>
 
