@@ -57,6 +57,7 @@ Measure=Audio
 	<li><code>[!Audio:SetOutputIndex MeasureAudio 2]</code> selects the second output device. A signed value such as <code>+1</code> or <code>-1</code> cycles through the devices.</li>
 	<li><code>[!Audio:Mute MeasureAudio]</code>, <code>[!Audio:Unmute MeasureAudio]</code>, and <code>[!Audio:ToggleMute MeasureAudio]</code> control mute.</li>
 </ul>
+<p>The namespaced <code>SetVolume</code> keeps the current mute setting. <code>SetOutputIndex</code> requires a valid device number, and signed offsets wrap around the list. See <a href="!bangs/#SectionBangNumbers">numeric bang arguments</a> for formulas.</p>
 <h3>Compatibility commands</h3>
 <p>Existing skins can continue using <a href="!bangs/#CommandMeasure">!CommandMeasure</a>, including the device-cycling and relative volume commands below.</p>
 <dl>
@@ -72,7 +73,7 @@ Measure=Audio
 
 	<dt id="SetOutputIndex"><code>!CommandMeasure "MeasureAudio" "SetOutputIndex <em>index</em>"</code></dt>
 	<dd>
-		Set a specific device with <code><em>index</em></code>. This depends on your system setup and number of output devices.
+		Selects the device at <code><em>index</em></code>. Values below or above the available range select the first or last device, respectively.
 	</dd>
 
 	<dt id="ToggleMute"><code>!CommandMeasure "MeasureAudio" "ToggleMute"</code></dt>

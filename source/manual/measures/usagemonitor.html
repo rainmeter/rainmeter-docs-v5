@@ -95,15 +95,15 @@ title: 'UsageMonitor measure'
 
 <dt id="Index"><code>Index</code> <small>Default: <code>Sum</code></small></dt>
 	<dd>
-	<p>All instances for the counter are evaluated, totaled, averaged and sorted in an indexed list from highest value to lowest value. Index is used to return the total, average, or one of these indexed values based on the position in the list. This list will include all instances that are not excluded by a Blacklist on the measure.</p><br>
+	<p>All instances for the counter are evaluated, totaled, averaged and sorted in an indexed list from highest value to lowest value. Index is used to return the total, average, or one of these indexed values based on the position in the list. The list includes instances allowed by the Blacklist or Whitelist, including instances with a value of zero.</p><br>
 	
 	<ul>
 	<li><code>Index=Sum</code><br>Returns the sum total of all instances, and the string "Total". This is the default for Index, and is not necessarily related to the instance named <code>_Total</code>. This is equivalent to <code>Index=0</code>.</li>
 	<li><code>Index=Average</code><br>Returns the average of all instances, and the string "Average". This is equivalent to <code>Index=-1</code>.</li>
-	<li><code>Index=Count</code><br>Returns the count of all instances, and the string "Count".</li><br>
+	<li><code>Index=Count</code><br>Returns the number of instances after grouping and filtering, and the string "Count" even when the count is zero.</li><br>
 	<li><code>Index=1</code>, <code>Index=2</code> etc.<br>Returns the value of the instance in that position in the sorted list, and the name of the corresponding instance as the string value.</li>
 	</ul>
-	<br><p><b>Note:</b> Any Index which returns a current value of <code>0</code> will return an empty string as the string value. An instance without a value can't be sorted, and can't exist in this indexed list, as it is indistinguishable from all other instances that are <code>0</code>.
+	<br><p><b>Note:</b> Other <code>Index</code> values return an empty string when the selected value is <code>0</code>. Zero-value instances still occupy a position in the list.</p>
 	</dd>
 	
 	<dt id="Name"><code>Name</code> <small>Default: <em>None</em></small></dt>
@@ -135,7 +135,7 @@ title: 'UsageMonitor measure'
 	
 	<dt id="Rollup"><code>Rollup</code> <small>Default: <code>1</code></small></dt>
 	<dd>
-	<p>When set to the default <code>1</code>, this will cause a process that spawns multiple copies of itself to be rolled-up into a single process, rather than the individual processName#1, processName#2 etc. If set to <code>0</code>, the separate processes are treated an individuals.</p>
+	<p>When set to the default <code>1</code>, this will cause a process that spawns multiple copies of itself to be rolled-up into a single process, rather than the individual processName#1, processName#2 etc. Set <code>Rollup=0</code> to keep each instance separate. The <code>Process V2</code> category uses names in the form <code>exename:pid</code> before rollup.</p>
 	
 	<br><p>This will be common with applications like chrome, firefox, or dropbox, and some internal Windows processes like explorer, RunTimeBroker, or svchost.</p>
 	</dd>

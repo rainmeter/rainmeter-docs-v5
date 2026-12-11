@@ -191,7 +191,7 @@ StringIndex=2
 		<li><code>CodePage=65001</code> : Unicode UTF-8</li>
 		</ul>
 
-		<p>For local files read with <code>URL=file://</code>, WebParser automatically detects the file encoding (such as UTF-8 or UTF-16) when using the default <code>CodePage=0</code>. Set <code>CodePage</code> to a specific value to override automatic detection.</p>
+		<p>For local files read with <code>URL=file://</code>, both <code>CodePage=0</code> (default) and <code>CodePage=65001</code> detect UTF-8 and UTF-16 LE files with a byte order mark. If a file has no marker, WebParser tries UTF-8 first, then falls back to the Windows ANSI code page if needed. Choose another code page to read a file in a specific encoding.</p>
 
 		<p>Codepage definitions and more information can be found at <a href="https://learn.microsoft.com/windows/win32/intl/code-page-identifiers">Code Page Identifiers</a>.</p>
 

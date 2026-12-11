@@ -75,7 +75,7 @@ internal void Reload(Rainmeter.API rm, ref double maxValue)
 ```
 	</dd>
 	
-<dt id="ReadIntFromSection"><code>ReadIntFromSection</code> <small><code>int ReadIntFromSection(string section, string option, int defValue)</code></small></dt></code></small></dt>
+<dt id="ReadIntFromSection"><code>ReadIntFromSection</code> <small><code>int ReadIntFromSection(string section, string option, int defValue)</code></small></dt>
 	<dd>
 		<p>Retrieves the option defined in a section and converts it to an integer.</p>
 		<p>
@@ -164,7 +164,7 @@ internal double Update(IntPtr data)
 	Measure measure = (Measure)data;
 
 	// 'mySkin' stored previously in the Initialize function
-	API.Execute(mySkin, L"[!SetVariable SomeVar 10]");
+	API.Execute(mySkin, "[!SetVariable SomeVar 10]");
 
 	return 0.0;
 }

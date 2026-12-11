@@ -18,3 +18,11 @@ title: 'Groups'
 		<b>Example:</b> <code>Group=SomeGroup</code> or <code>Group=FirstGroup | SecondGroup | ThirdGroup</code>
 	</dd>
 </dl>
+
+<h2 id="Selectors">Matching groups</h2>
+<p>When a command takes a group name, you can match any of several groups with <code>|</code>, or require all of them with <code>&amp;</code>. Group names are case-insensitive. Use only one kind of separator in each selector.</p>
+<ul>
+	<li><code>[!HideMeterGroup "Widgets&amp;Weather"]</code> hides meters that belong to both groups.</li>
+	<li><code>[!Skin:Hide "Group=Widgets|Weather"]</code> hides skins that belong to either group.</li>
+</ul>
+<p>Use the <code>Group=</code> prefix where a bang accepts it in place of a skin or section name. When declaring a section's memberships with the <a href="#Group"><code>Group</code> option</a>, separate the names with <code>|</code>.</p>

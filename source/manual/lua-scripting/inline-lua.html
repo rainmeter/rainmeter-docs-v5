@@ -15,6 +15,8 @@ title: 'Inline Lua'
 
 <p>The Lua function will be executed, using the provided parameters, and the single number or string value returned by the function() in the Lua script will replace the [Section Variable] where it is used.</p>
 
+<p>Inside the function, <code>SKIN:GetVariable('CURRENTSECTION')</code> returns the name of the <a href="!variables/built-in-variables/#CURRENTSECTION">section that called it</a>.</p>
+
 <p>The way to consider this is as a simple [SectionVariable], that works just like any other [SectionVariable]. The only difference is that a [SectionVariable] is used to reference a number or string value returned by some measure in the skin, and this is used to reference a number or string value returned by some function() in the Lua hosted by a Script measure in the skin.<p>
 
 <p>As the inline Lua can reference any function() within the .lua file, and can pass parameters specific to where the inline Lua is used, a single Script measure, and single .lua file, can host any number of functions, and a single function can return context specific values.</p>

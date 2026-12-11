@@ -36,19 +36,23 @@ title: 'Line meter'
 	<dd>
 		Joins the ends of the line segments using one of:
 			<ul>
-				<li><code>Miter</code> : Mitered corners. The corner will be mitered up to the point of MiterLimit, then squared off.</li>
+				<li><code>Miter</code> : Mitered corners. The corner will be mitered up to the point of <a href="#MiterLimit">MiterLimit</a>, then squared off.</li>
 				<li><code>Bevel</code> : Beveled or squared corners.</li>
 				<li><code>Round</code> : Rounded corners.</li>
-				<li><code>MiterOrBevel</code> : Miter is used unless the default or defined value of MiterLimit would be exceeded, in which case Bevel is used.</li>
-				An optional MiterLimit can be used to specify how sharp Miter joins are allowed to be (default is 10.0).
+				<li><code>MiterOrBevel</code> : Miter is used unless the default or defined value of <a href="#MiterLimit">MiterLimit</a> would be exceeded, in which case Bevel is used.</li>
 			</ul>
+	</dd>
+
+	<dt id="MiterLimit"><code>MiterLimit</code> <small>Default: <code>10.0</code></small></dt>
+	<dd>
+		Limits how far a pointed corner can extend with <a href="#LineJoin"><code>Miter</code> or <code>MiterOrBevel</code></a> joins. Use a positive number. If the value is zero or negative, Rainmeter logs an error and uses <code>10.0</code>.
 	</dd>
 
 	<dt id="Scale"><code>Scale</code>, <code>Scale2</code>, ..., <code>Scale<em>N</em></code> <small>Default: <code>1.0</code></small></dt>
 	<dd>
 		Scales (multiplies) the measure value to use for a line by the specified number.
 
-		<br><br><b>Note:</b> If <code>AutoScale</code> is enabled, this option is ignored.
+		<br><br><b>Note:</b> With <code>AutoScale=1</code>, Rainmeter fits the graph to the scaled values.
 	</dd>
 
 	<dt id="AutoScale"><code>AutoScale</code> <small>Default: <code>0</code></small></dt>

@@ -243,7 +243,7 @@ SKIN:Bang('!Redraw')
 
 	<dt id="SetOptionGroup"><code>SetOptionGroup</code> <small>Parameters: <code><b>Group, Option, Value</b></code></small></dt>
 	<dd>
-		<p>Sets an option on all meters and measures in the specified <a href="!groups/">group</a> in the current skin, like <a href="!bangs/#SetOptionGroup">!SetOptionGroup</a>.</p>
+		<p>Sets an option on all meters and measures in the specified <a href="!groups/#Selectors">group or groups</a> in the current skin, like <a href="!bangs/#SetOptionGroup">!SetOptionGroup</a>.</p>
 		<p><b>Example:</b> <code>SKIN:SetOptionGroup('TextMeters', 'FontSize', 14)</code></p>
 		<p>Multiple options can be set by passing one or more <code>{Option, Value}</code> tables:</p>
 ``` lua
@@ -294,9 +294,9 @@ SKIN:SetVariable({'MyFontSize', 14}, {'MyFontColor', '255,255,255,255'})
 		<p><b>Example:</b> <code>MyH = SKIN:GetH()</code></p>
 	</dd>
 	
-	<dt id="MoveWindow"><code>MoveWindow</code> <small>Parameters: <code><em><b>X</b>, <b>Y</b></em></code></small></dt>
+	<dt id="MoveWindow"><code>MoveWindow</code> <small>Parameters: <code><b>X, Y</b></code></small></dt>
 	<dd>
-		<p>Moves the skin window to the screen position defined by the integer <code>X</code> and <code>Y</code> parameters.</p>
+		<p>Moves the skin window to integer <code>X</code> and <code>Y</code> positions in <a href="!settings/skin-sections/#WindowXY">virtualized desktop coordinates</a>.</p>
 		<p><b>Example:</b> <code>SKIN:MoveWindow(200,100)</code></p>
 	</dd>
 	
@@ -309,8 +309,7 @@ SKIN:SetVariable({'MyFontSize', 14}, {'MyFontColor', '255,255,255,255'})
 
 	<dt id="Bang"><code>Bang</code> <small>Parameters: <code><b>BangName</b><em>, BangArg1, BangArg2, BangArgN</em></code></small></dt>
 	<dd>
-		<p>Executes a <a href="!bangs/">bang</a>. The bang will be executed by Rainmeter when control is returned from the script.</p>
-		<p>Each bang parameter is a separate parameter in the function.</p>
+		<p>Runs a <a href="!bangs/">bang</a> during the Lua call. Pass the bang name and its arguments separately, or pass an entire bracketed action as one string.</p>
 		<p><b>Example:</b></p>
 ```lua
 someVar = 12
@@ -320,7 +319,7 @@ SKIN:Bang('!UpdateMeter', 'MeterName')
 SKIN:Bang('!Redraw')
 ```
 
-	<p><b>Note:</b> The !Delay bang in Rainmeter is not supported in Lua.</p>
+	<p>To use <a href="!bangs/#Delay">!Delay</a>, pass a bracketed action as one string, for example <code>SKIN:Bang('[!Delay 500][!Redraw]')</code>. The rest of that action waits while the Lua script continues.</p>
 	</dd>
 
 	<dt id="MakePathAbsolute"><code>MakePathAbsolute</code> <small>Parameter: <code><b>File/Folder</b></code></small></dt>
@@ -404,6 +403,16 @@ roundedNum = SKIN:ParseFormula('(Round('..numToRound..'))')
 	</dd>
 
 
+	<dt id="SetOptionMeasure"><code>SetOption</code> <small>Parameters: <code><b>Option, Value</b></code></small></dt>
+	<dd>
+		<p>Sets an option on this measure. Pass one option and value, or pass each pair in its own table. Values can be strings or numbers. An empty string removes the local option.</p>
+``` lua
+measure:SetOption('Formula', '(2 + 3)')
+measure:SetOption({'Formula', '(2 + 3)'}, {'MaxValue', 10})
+```
+		<p>The change takes effect when the measure next updates.</p>
+	</dd>
+
 	<dt id="GetNumberOption"><code>GetNumberOption</code> <small>Parameters: <code><b>OptionName</b><em>, Default</em></code></small></dt>
 	<dd>
 		<p>Returns the current value of the named option as a number. If the option does not exist, or is not a valid number or <a href="!skins/option-types/#Number">formula</a>, returns the given default value, or <code>0</code> if no default is given.</p>
@@ -470,6 +479,16 @@ roundedNum = SKIN:ParseFormula('(Round('..numToRound..'))')
 		<p><b>Example:</b> <code>MySolidColor = MyMeter:GetOption('SolidColor', '000000')</code></p>
 	</dd>
 
+	<dt id="SetOptionMeter"><code>SetOption</code> <small>Parameters: <code><b>Option, Value</b></code></small></dt>
+	<dd>
+		<p>Sets an option on this meter. Pass one option and value, or pass each pair in its own table. Values can be strings or numbers. An empty string removes the local option.</p>
+``` lua
+meter:SetOption('Text', 'Hello')
+meter:SetOption({'Text', 'Hello'}, {'FontSize', 14})
+```
+		<p>The change takes effect when the meter next updates. To show it immediately, use <a href="!bangs/#UpdateMeter">!UpdateMeter</a> and <a href="!bangs/#Redraw">!Redraw</a>.</p>
+	</dd>
+
 	<dt id="GetNameMeter"><code>GetName</code></dt>
 	<dd>
 		<p>Returns the meter's name as a string.</p>
@@ -500,28 +519,28 @@ roundedNum = SKIN:ParseFormula('(Round('..numToRound..'))')
 		<p><b>Example:</b> <code>MyH = MyMeter:GetH()</code></p>
 	</dd>
 
-	<dt id="SetX"><code>SetX</code></dt>
+	<dt id="SetX"><code>SetX</code> <small>Parameter: <code><b>X</b></code></small></dt>
 	<dd>
 		<p>Sets the <a href="!meters/general-options/#XY">X position</a> of the meter.</p>
-		<p><b>Example:</b> <code>MyMeter:SetX()</code></p>
+		<p><b>Example:</b> <code>MyMeter:SetX(20)</code></p>
 	</dd>
 
-	<dt id="SetY"><code>SetY</code></dt>
+	<dt id="SetY"><code>SetY</code> <small>Parameter: <code><b>Y</b></code></small></dt>
 	<dd>
 		<p>Sets the <a href="!meters/general-options/#XY">Y position</a> of the meter.</p>
-		<p><b>Example:</b> <code>MyMeter:SetY()</code></p>
+		<p><b>Example:</b> <code>MyMeter:SetY(20)</code></p>
 	</dd>
 
-	<dt id="SetW"><code>SetW</code></dt>
+	<dt id="SetW"><code>SetW</code> <small>Parameter: <code><b>Width</b></code></small></dt>
 	<dd>
 		<p>Sets the <a href="!meters/general-options/#WH">width</a> of the meter.</p>
-		<p><b>Example:</b> <code>MyMeter:SetW()</code></p>
+		<p><b>Example:</b> <code>MyMeter:SetW(150)</code></p>
 	</dd>
 
-	<dt id="SetH"><code>SetH</code></dt>
+	<dt id="SetH"><code>SetH</code> <small>Parameter: <code><b>Height</b></code></small></dt>
 	<dd>
 		<p>Sets the <a href="!meters/general-options/#WH">height</a> of the meter.</p>
-		<p><b>Example:</b> <code>MyMeter:SetH()</code></p>
+		<p><b>Example:</b> <code>MyMeter:SetH(30)</code></p>
 	</dd>
 
 	<dt id="Hide"><code>Hide</code></dt>
@@ -554,8 +573,7 @@ roundedNum = SKIN:ParseFormula('(Round('..numToRound..'))')
 			This table is supported only for non-Unicode scripts with <a href="!skins/rainmeter-section/#SyntaxVersion">SyntaxVersion=1</a>. It was previously used to read options on the script measure. Instead, use:<br>
 			<code>SELF:GetOption('MyOption')</code> or <code>SELF:GetNumberOption('MyOption')</code></p></li>
 		<li><p><code>MyMeter:SetText('...')</code><br>
-			This function was used to change a <a href="!meters/string/">string meter's</a> text. Instead, use:<br>
-			<code>SKIN:Bang('!SetOption', 'MeterName', 'Text', '...')</code></p></li>
+			For a <a href="!meters/string/">String meter</a>, use <a href="#SetOptionMeter"><code>MyMeter:SetOption('Text', '...')</code></a>.</p></li>
 		<li><p><code>function GetStringValue()</code><br>
 			This script-level callback is supported only for non-Unicode scripts with <a href="!skins/rainmeter-section/#SyntaxVersion">SyntaxVersion=1</a>. It was used to set the script measure's value. The measure-object <a href="#GetStringValue">GetStringValue()</a> method is unaffected. Instead, use:<br>
 			<code>function Update() ... return ... end</code></p></li>

@@ -57,9 +57,9 @@ title: 'General Measure Options'
 		<p>The maximum value of a measure. This is used to set a range of values for use in meters that require a <a href="!measures/#Percentage">percentual value</a>. The actual value of the measure will remain unchanged.</p>
 	</dd>
 
-	<dt id="AverageSize"><code>AverageSize</code> <small>Default: <code>1</code></small></dt>
+	<dt id="AverageSize"><code>AverageSize</code> <small>Default: <code>0</code></small></dt>
 	<dd>
-		<p>If set, the measure value will be an average of the specified number of past actual values. This can be useful to create a smoother transition on some graphical meters using the measure value.</p>
+		<p>Averages the specified number of measure updates to smooth changes in the value. Use <code>0</code> to turn averaging off. With <code>1</code>, the measure uses only the latest value.</p>
 	</dd>
 
 	<dt id="DynamicVariables"><code>DynamicVariables</code> <small>Default: <code>0</code></small></dt>

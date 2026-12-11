@@ -98,7 +98,7 @@ title: 'Built-In Variables'
 	
 	<dt id="SKINZOOMEDWH"><code>[$SkinZoomedW]</code>,&nbsp;&nbsp;<code>[$SkinZoomedH]</code></dt>
 	<dd>
-		Equal to e.g. [$SkinW] multiplied by [$SkinZoomFactor].<br>Useful with !Move/!SetWindowPosition bangs.<br><br>
+		The skin width and height multiplied by <code>[$SkinZoomFactor]</code> and rounded to whole logical pixels.<br>Useful with !Move/!SetWindowPosition bangs.<br><br>
 
 		<b>Note:</b> These variables are <a href="!variables/#DynamicVariables">dynamic</a>, and will require <code>DynamicVariables=1</code> where they are used to reflect changing values.
 	</dd>
@@ -125,7 +125,7 @@ title: 'Built-In Variables'
 	
 	<dt id="SKINVISIBLE"><code>[$SkinVisible]</code></dt>
 	<dd>
-		Returns <code>1</code> when the skin is visible and uncovered on the screen and <code>0</code> otherwise.<br><br>
+		Returns <code>0</code> when the skin is fully covered or hidden and <code>1</code> otherwise. See <a href="!skins/rainmeter-section/#OnVisibilityChangeAction">OnVisibilityChangeAction</a> to respond to changes.<br><br>
 		<b>Note:</b> This variable is <a href="!variables/#DynamicVariables">dynamic</a>, and will require <code>DynamicVariables=1</code> where it is used to reflect changing values.
 	</dd>
 </dl>
@@ -148,8 +148,8 @@ title: 'Built-In Variables'
 [$SkinH] = #CURRENTCONFIGHEIGHT#
 
 > Zoomed / resized, i.e. not scaled but zoomed [integer]:
-[$SkinZoomedW] = [$SkinW] * [$SkinZoomFactor] = #CURRENTCONFIGWIDTH#  * [$SkinZoomFactor]
-[$SkinZoomedH] = [$SkinH] * [$SkinZoomFactor] = #CURRENTCONFIGHEIGHT# * [$SkinZoomFactor]
+[$SkinZoomedW] = round([$SkinW] * [$SkinZoomFactor])
+[$SkinZoomedH] = round([$SkinH] * [$SkinZoomFactor])
 
 > Physical desktop position [pixels]:
 [$SkinPhysicalX] and [$SkinPhysicalY] give the skin window's position on the
@@ -173,7 +173,7 @@ coordinates map to physical pixels.
 	<dt id="CURRENTSECTION"><code>#CURRENTSECTION#</code></dt>
 	<dd>
 		<p>The name of the section in which the variable is used.</p>
-		<p><b>Note:</b> This can be used with <a href="!lua-scripting/#GetVariable">GetVariable</a> in an <a href="!lua-scripting/inline-lua/">Inline Lua</a> function to return the "calling" section that is accessing the function.</p>
+		<p><b>Note:</b> This can be used with <a href="!lua-scripting/#GetVariable">GetVariable</a> in an <a href="!lua-scripting/inline-lua/">Inline Lua</a> function to find the calling section. A Lua or plugin function called as a section variable can also read the name of the section that called it.</p>
 	</dd>
 	<dt id="CONFIGEDITOR"><code>#CONFIGEDITOR#</code></dt>
 	<dd>
@@ -188,9 +188,9 @@ coordinates map to physical pixels.
 
 <p>Monitor variables are <a href="!variables/#DynamicVariables">dynamic</a>, and <code>DynamicVariables=1</code> will be required to detect changes when used in a skin. The values will be static when used in the [Rainmeter] section of a skin.</p>
 
-<p><code>[$Display]</code> and <code>[$DisplayDevice]</code> refer to the monitor or display device the skin is currently mostly on. You can address a specific display or device by adding its number, such as <code>[$Display2W]</code> or <code>[$DisplayDevice1W]</code>.</p>
+<p>Unnumbered variables such as <code>[$DisplayName]</code> and <code>[$DisplayDeviceW]</code> use the monitor the skin is mostly on, or the primary monitor when used without a skin, such as in Rainmeter.ini. Add a number to select a specific display or device, for example <code>[$Display2W]</code> or <code>[$DisplayDevice1W]</code>.</p>
 
-<p><b>Display</b> values refer to active attached monitors. <b>Device</b> values refer to the underlying Windows display devices, such as GPU output ports. Their numbers often match, but may differ. Display numbers follow the active monitor order, while device numbers follow the Windows display device order. <code>[$Display1]</code> always refers to the primary monitor, so its identity may change when monitors are connected or reordered. <code>[$DisplayDevice1]</code> refers to the first Windows display device and remains consistent unless the device configuration changes, such as when replacing a GPU.</p>
+<p><b>Display</b> values refer to active attached monitors. <b>Device</b> values refer to the underlying Windows display devices, such as GPU output ports. Their numbers often match, but may differ. Display numbers follow the active monitor order, while device numbers follow the Windows display device order. Display 1 (for example, <code>[$Display1W]</code>) is the primary monitor, so its identity may change when monitors are connected or reordered. Device 1 (for example, <code>[$DisplayDevice1W]</code>) is the first Windows display device and remains consistent unless the device configuration changes, such as when replacing a GPU.</p>
 
 <dl>
 	<dt id="DISPLAYXYWH"><span><code>[$DisplayX]</code>, <code>[$DisplayY]</code>, <code>[$DisplayW]</code>, <code>[$DisplayH]</code></span></dt>

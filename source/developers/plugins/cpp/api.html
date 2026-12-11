@@ -31,6 +31,11 @@ PLUGIN_EXPORT void Reload(void* data, void* rm, double* maxValue)
 }
 ```
 	</dd>
+	<dt id="ReadFormula"><code>RmReadFormula</code> <small><code>double RmReadFormula(void* rm, LPCWSTR option, double defValue)</code></small></dt>
+	<dd>
+		<p>Reads a number or formula from the plugin measure. Returns <code>defValue</code> if the option is missing or cannot be parsed. <a href="#ReadInt">RmReadInt</a> and <a href="#ReadDouble">RmReadDouble</a> are convenience wrappers for this function.</p>
+	</dd>
+
 	<dt id="ReadInt"><code>RmReadInt</code> <small><code>int RmReadInt(void* rm, LPCWSTR option, int defValue)</code></small></dt>
 	<dd>
 		<p>Retrieves the option defined in the skin file and converts it to an integer.</p>
@@ -276,6 +281,11 @@ RmLogF(rm, LOG_NOTICE, L"I am a '%s' log message with a source", notice.c_str())
 		}
 		```
 	</dd>
+	<dt id="ReadFormulaFromSection"><code>RmReadFormulaFromSection</code> <small><code>double RmReadFormulaFromSection(void* rm, LPCWSTR section, LPCWSTR option, double defValue)</code></small></dt>
+	<dd>
+		<p>Reads a number or formula from the named section. Returns <code>defValue</code> if the option is missing or cannot be parsed. See also <a href="#ReadIntFromSection">RmReadIntFromSection</a> and <a href="#ReadDoubleFromSection">RmReadDoubleFromSection</a>.</p>
+	</dd>
+
 	<dt id="ReadIntFromSection"><code>RmReadIntFromSection</code> <small><code>int RmReadIntFromSection(void* rm, LPCWSTR section, LPCWSTR option, int defValue)</code></small></dt>
 	<dd>
 		<p>Retrieves an option from a section and converts it to an integer. If the option is a formula, its result is returned.</p>
