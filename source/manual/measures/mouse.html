@@ -3,43 +3,38 @@ layout: docs
 permalink: manual/measures/mouse/
 title: 'Mouse measure'
 ---
-<p><code>Measure=Mouse</code> detects mouse events and does two things. First, it can execute actions for each kind of mouse event, and second, it will return variables containing the X and Y coordinates of the cursor, relative to either the current monitor or the skin.</p>
+<p><code>Measure=Mouse</code> runs actions in response to mouse events and makes the cursor coordinates available to those actions as <code>$MouseX$</code> and <code>$MouseY$</code>. It can also <a href="#StartCapture">capture a click anywhere on the desktop</a>.</p>
 
 <h2>Mouse Events</h2>
 
-<p>The following mouse actions are triggered by the corresponding mouse events anywhere on the skin. Mouse measure actions are suppressed while the skin is selected or while a Rainmeter menu is active.</p>
+<p>When the measure is active, it responds to the following events on the skin. These actions are suppressed while the skin is selected or a Rainmeter menu is open.</p>
 
-<ul>
-	<li><b>MouseMoveAction</b><br>
-			Triggered when the measure is active and the mouse is moved</li>
-	<li><b>LeftMouseDownAction</b></li>
-	<li><b>LeftMouseUpAction</b></li>
-	<li><b>LeftMouseDragAction</b><br>
-			Triggered when the measure is active and the mouse is dragged with the button down</li>
-	<li><b>RightMouseDownAction</b></li>
-	<li><b>RightMouseUpAction</b></li>
-	<li><b>RightMouseDragAction</b><br>
-			Triggered when the measure is active and the mouse is dragged with the button down</li>
-	<li><b>MiddleMouseDownAction</b></li>
-	<li><b>MiddleMouseUpAction</b></li>
-	<li><b>MiddleMouseDragAction</b><br>
-			Triggered when the measure is active and the mouse is dragged with the button down</li>
-	<li><b>X1MouseDownAction</b></li>
-	<li><b>X1MouseUpAction</b></li>
-	<li><b>X1MouseDragAction</b><br>
-			Triggered when the measure is active and the mouse is dragged with the button down</li>
-	<li><b>X2MouseDownAction</b></li>
-	<li><b>X2MouseUpAction</b></li>
-	<li><b>X2MouseDragAction</b><br>
-			Triggered when the measure is active and the mouse is dragged with the button down</li>
-</ul>
+<dl>
+	<dt><code>MouseMoveAction</code></dt>
+	<dd>Runs when the pointer moves. When a button is held, this action runs before any drag actions for the same event. <a href="#Delay">Delay</a> limits how often move and drag actions run.</dd>
+
+	<dt><code>LeftMouseDownAction</code>, <code>MiddleMouseDownAction</code>, <code>RightMouseDownAction</code>, <code>X1MouseDownAction</code>, <code>X2MouseDownAction</code></dt>
+	<dd>Run when the corresponding mouse button is pressed.</dd>
+
+	<dt><code>LeftMouseUpAction</code>, <code>MiddleMouseUpAction</code>, <code>RightMouseUpAction</code>, <code>X1MouseUpAction</code>, <code>X2MouseUpAction</code></dt>
+	<dd>Run when the corresponding mouse button is released.</dd>
+
+	<dt><code>LeftMouseDoubleClickAction</code>, <code>MiddleMouseDoubleClickAction</code>, <code>RightMouseDoubleClickAction</code>, <code>X1MouseDoubleClickAction</code>, <code>X2MouseDoubleClickAction</code></dt>
+	<dd>Run when Windows reports a double-click for the corresponding button. If its double-click action is empty, the measure runs the corresponding button-down action for that event.</dd>
+
+	<dt><code>LeftMouseDragAction</code>, <code>MiddleMouseDragAction</code>, <code>RightMouseDragAction</code>, <code>X1MouseDragAction</code>, <code>X2MouseDragAction</code></dt>
+	<dd>Run when the pointer moves while the corresponding button is held. See <a href="#RequireDragging">RequireDragging</a> for tracking a drag beyond the skin.</dd>
+
+	<dt><code>MouseScrollUpAction</code>, <code>MouseScrollDownAction</code>, <code>MouseScrollLeftAction</code>, <code>MouseScrollRightAction</code></dt>
+	<dd>Run when the mouse wheel scrolls in the corresponding direction.</dd>
+</dl>
 
 <br>
 <div class="alert alert-info alert-tight" role="alert">
 	<h2 class="alert-heading h5" id="SkinMeter"><i class="fa-solid fa-thumbtack"></i>  Note:</h2>
 	<p>Many of these <a href="!mouse-actions/">Mouse Actions</a> are the same as those supported on the skin background or a meter.</p>
 	<p>The actions executed by the Mouse measure will happen in addition to any actions defined on the skin background or a meter. Some care should be taken to anticipate possible conflicts.</p>
-	<p><code>MouseMoveAction</code> will be executed before any mouse drag actions.</p>
+	<p>Set <code>MouseOverAction</code>, <code>MouseLeaveAction</code>, <code>MouseActionCursor</code>, and <code>MouseActionCursorName</code> on the skin or a meter. For the cursor during desktop click capture, use the measure's <a href="#CaptureOverlayCursorName">CaptureOverlayCursorName</a> option.</p>
 </div>
 
 <h2>Mouse Variables</h2>
@@ -48,7 +43,7 @@ title: 'Mouse measure'
 
 <p>Example: <code>LeftMouseUpAction=[!SetOption SomeMeter X $MouseX$][!UpdateMeter *][!Redraw]</code></p>
 
-	<h2>Options</h2>
+<h2>Options</h2>
 <dl>
 	<dt>General measure options</dt>
 	<dd>
@@ -57,17 +52,37 @@ title: 'Mouse measure'
 
 	<dt id="RelativeToSkin"><code>RelativeToSkin</code> <small>Default: <code>1</code></small></dt>
 	<dd>
-		If set to <code>1</code>, the coordinates returned are relative to the skin. If set to <code>0</code>, the coordinates returned are relative to the current monitor.
+		<p>With <code>1</code>, <code>$MouseX$</code> and <code>$MouseY$</code> are measured from the skin's top-left corner in skin coordinates, accounting for DPI and skin zoom.</p>
+		<p>With <code>0</code>, they are desktop coordinates in logical pixels, converted using the skin's monitor and its DPI. This also applies when a click is captured on another monitor.</p>
 	</dd>
 	
 	<dt id="RequireDragging"><code>RequireDragging</code> <small>Default: <code>0</code></small></dt>
 	<dd>
-		If set to <code>0</code>, the measure is constantly monitoring the mouse position and capturing mouse events. If set to <code>1</code> then dragging can be facilitated by turning the measure on and off with the <a href="!bangs/#CommandMeasure">!CommandMeasure</a> bang, commanding <code>Start</code> or <code>Stop</code>:<br><br>
-``` txt
-LeftMouseDownAction=[!CommandMeasure MeasureName "Start"]
+		<p>With <code>0</code>, the measure responds to mouse events on the skin when it is enabled and unpaused. With <code>1</code>, the measure's regular mouse actions run during a drag started with <code>Start</code> and ended with <code>Stop</code> using <a href="!bangs/#CommandMeasure">!CommandMeasure</a>. During the drag, the skin can still receive mouse events when the pointer moves outside it.</p>
+		<p>In this example, the skin's button-down action starts the drag, and the measure's button-up action stops it.</p>
+
+``` ini
+[Rainmeter]
+LeftMouseDownAction=[!CommandMeasure MeasureMouse "Start"]
+
+[MeasureMouse]
+Measure=Mouse
+RequireDragging=1
 LeftMouseDragAction=[!Log "The mouse is at $MouseX$, $MouseY$"]
-LeftMouseUpAction=[!CommandMeasure MeasureName "Stop"]
+LeftMouseUpAction=[!CommandMeasure MeasureMouse "Stop"]
 ```
+		<p>Desktop click capture through <a href="#StartCapture">!Mouse:StartCapture</a> works with either setting.</p>
+	</dd>
+
+	<dt id="Delay"><code>Delay</code> <small>Default: <code>16</code></small></dt>
+	<dd>
+		<p>The minimum time in milliseconds between events that run move and drag actions. Use <code>0</code> to run these actions on every eligible movement event. Button and scroll actions are unaffected.</p>
+	</dd>
+
+	<dt id="CaptureOverlayColor"><code>CaptureOverlayColor</code> <small>Default: <code>0,0,0,0</code></small></dt>
+	<dd>
+		<p>Sets the color and opacity of the overlay on every active monitor while <a href="#StartCapture">!Mouse:StartCapture</a> is waiting for a click. Use a standard Rainmeter <a href="!skins/option-types/#Color">color</a>, such as <code>R,G,B,A</code> or <code>RRGGBBAA</code>. The default makes the overlay fully transparent while it captures the click.</p>
+		<p>Example: <code>CaptureOverlayColor=0,0,0,64</code> dims the desktop with a black overlay at about 25% opacity.</p>
 	</dd>
 
 	<dt id="CaptureOverlayCursorName"><code>CaptureOverlayCursorName</code> <small>Default: <code>ARROW</code></small></dt>
@@ -90,6 +105,7 @@ LeftMouseUpAction=[!CommandMeasure MeasureName "Stop"]
 			<li><code>UPARROW</code></li>
 			<li><code>WAIT</code></li>
 		</ul>
+		<p>Names are case-insensitive. An unrecognized name logs an error and uses <code>ARROW</code>.</p>
 		<p>Example: <code>CaptureOverlayCursorName=CROSS</code></p>
 	</dd>
 </dl>
@@ -104,7 +120,7 @@ LeftMouseUpAction=[!CommandMeasure MeasureName "Stop"]
 		<p>Starts a capture that waits for the next mouse click anywhere on any monitor. When the button is released, the capture ends and the measure executes the corresponding <code>LeftMouseUpAction</code>, <code>RightMouseUpAction</code>, <code>MiddleMouseUpAction</code>, <code>X1MouseUpAction</code>, or <code>X2MouseUpAction</code>.</p>
 		<p>The action can use <code>$MouseX$</code> and <code>$MouseY$</code> for the coordinates where the button was released, according to <a href="#RelativeToSkin">RelativeToSkin</a>. The captured click is consumed and does not reach the skin or application underneath.</p>
 		<p>Any mouse buttons already held when capture starts must be released before the next click can be captured. Only one capture can be active at a time; starting another replaces the current capture. The measure must be enabled and unpaused.</p>
-		<p>The cursor displayed during capture is set with <a href="#CaptureOverlayCursorName">CaptureOverlayCursorName</a>.</p>
+		<p>Use <a href="#CaptureOverlayColor">CaptureOverlayColor</a> to tint the desktop and <a href="#CaptureOverlayCursorName">CaptureOverlayCursorName</a> to choose the cursor during capture.</p>
 		<ul>
 			<li><code>MeasureName</code> (optional): The section name of the Mouse measure in the current skin. If omitted, the bang acts on the Mouse measure from which it is executed.</li>
 		</ul>
@@ -127,6 +143,7 @@ LeftMouseUpAction=[!CommandMeasure MeasureName "Stop"]
 [MeasureMouse]
 Measure=Mouse
 RequireDragging=1
+CaptureOverlayColor=0,0,0,64
 CaptureOverlayCursorName=CROSS
 LeftMouseUpAction=[!Log "Captured click at $MouseX$, $MouseY$"]
 
